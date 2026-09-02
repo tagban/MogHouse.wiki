@@ -17,12 +17,23 @@ it went in, and where something is inferred rather than verified, it says so.
   creature models, and the table of which DAT files hold a zone's building
   interiors.
 
+- **[Audio formats](Audio-Formats)** - `.bgw` music and `.spw` sound effects,
+  which are the same format under two names. The 48-byte headers, the
+  PlayStation ADPCM the pair of them share, how to tell mono from stereo when
+  nothing says which it is, and the sample rate that is split across two fields
+  and is not the constant it looks like.
+
 ## What we would rather you took from this
 
 Two things cost us a day between them, so they are worth saying plainly:
 
 **Model file = `100 + zone` is only true for the early zones.** It holds long
 enough to look like a rule and then quietly stops. Use the client's file table.
+
+**A music track's sample rate is in the file, and it is not always 44100.** It
+is stored as two values that add up to it, which reads like a checksum. Twenty-
+nine of a retail install's hundred and eleven tracks are 48000; played at 44100
+they run nine per cent slow, and sound flat rather than wrong.
 
 **A city zone's DAT is only its shell.** The insides of its buildings are
 separate files. Windurst Waters is one file plus twenty-two more, and a client
