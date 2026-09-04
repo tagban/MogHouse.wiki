@@ -36,6 +36,12 @@ it went in, and where something is inferred rather than verified, it says so.
 - **[File ids](File-Ids)** - what is computed from a zone number, what comes
   from a race, and what is one shared copy the whole game points at.
 
+- **[Items](Items)** - four files hold every item in the game, and they are the
+  same four twice, once per language. A fixed record at the item's own id, every
+  byte rotated five bits, and an icon that turns out to be an ordinary Windows
+  bitmap. Also how the bags arrive from the server, and why equipment is a
+  pointer rather than a thing.
+
 - **[Skeletons](Skeletons)** - bones carry no names, so finding one means
   finding it by shape. The head is the bone with eyes, which also says which
   way it nods.
@@ -71,6 +77,12 @@ and the chunk's four-character name says what each one is for. The creature can
 simply be asked. The same trick gives a zone its ambience - a sound and a
 generator sharing a directory means the generators are saying where that sound
 is heard from.
+
+**The little coloured orbs are letters.** An item description writes an
+elemental resistance as `0xEF` and one more byte, not as a word, because the
+client draws it from the glyph sheet the way it draws an `A`. The eight of them
+sit in the menu DAT under the group `font`, and the same eight are the day
+beside the clock and the weather beside the time. One table serves all four.
 
 **A city zone's DAT is only its shell.** The insides of its buildings are
 separate files. Windurst Waters is one file plus twenty-two more, and a client
