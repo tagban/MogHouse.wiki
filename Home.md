@@ -21,7 +21,25 @@ it went in, and where something is inferred rather than verified, it says so.
   which are the same format under two names. The 48-byte headers, the
   PlayStation ADPCM the pair of them share, how to tell mono from stereo when
   nothing says which it is, and the sample rate that is split across two fields
-  and is not the constant it looks like.
+  and is not the constant it looks like. Also how a sound is *chosen*: a
+  creature declares what it can do, a place declares what can be heard there,
+  and two flags in the file say which of the two a sound is.
+
+- **[Weather and sky](Weather-And-Sky)** - the twenty-odd `weat/<name>`
+  directories a zone can ship, how many of them it usually does, and the
+  `1`-suffixed tier that looks like the double-strength weathers.
+
+- **[Effect generators](Effect-Generators)** - the 0x05 chunks that place
+  things in a zone, which is how torches, sprites and now ambient sound all
+  find out where they go.
+
+- **[Coordinates and rotation](Coordinates-And-Rotation)** - which way is up,
+  which way is north, and the sign flips between the file and the screen.
+
+- **[Entity visibility](Entity-Visibility)** - what the server says is there
+  against what should actually be drawn.
+
+- **[Water](Water)** - how a zone's water is described and drawn.
 
 ## What we would rather you took from this
 
@@ -34,6 +52,14 @@ enough to look like a rule and then quietly stops. Use the client's file table.
 is stored as two values that add up to it, which reads like a checksum. Twenty-
 nine of a retail install's hundred and eleven tracks are 48000; played at 44100
 they run nine per cent slow, and sound flat rather than wrong.
+
+**Nothing in the game maps a creature to the noise it makes, and nothing
+needs to.** We spent a while looking for that table and wrote down that it must
+be compiled into the retail client. It is not: a DAT declares its own sounds,
+and the chunk's four-character name says what each one is for. The creature can
+simply be asked. The same trick gives a zone its ambience - a sound and a
+generator sharing a directory means the generators are saying where that sound
+is heard from.
 
 **A city zone's DAT is only its shell.** The insides of its buildings are
 separate files. Windurst Waters is one file plus twenty-two more, and a client
