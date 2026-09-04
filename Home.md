@@ -29,6 +29,13 @@ it went in, and where something is inferred rather than verified, it says so.
   directories a zone can ship, how many of them it usually does, and the
   `1`-suffixed tier that looks like the double-strength weathers.
 
+- **[Dialogue](Dialogue)** - every line a zone's people can say, and the
+  menus under them. An offset table and an XOR, with the choices living in
+  the text itself.
+
+- **[File ids](File-Ids)** - what is computed from a zone number, what comes
+  from a race, and what is one shared copy the whole game points at.
+
 - **[Skeletons](Skeletons)** - bones carry no names, so finding one means
   finding it by shape. The head is the bone with eyes, which also says which
   way it nods.
