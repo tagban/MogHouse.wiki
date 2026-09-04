@@ -29,6 +29,10 @@ it went in, and where something is inferred rather than verified, it says so.
   directories a zone can ship, how many of them it usually does, and the
   `1`-suffixed tier that looks like the double-strength weathers.
 
+- **[Skeletons](Skeletons)** - bones carry no names, so finding one means
+  finding it by shape. The head is the bone with eyes, which also says which
+  way it nods.
+
 - **[Effect generators](Effect-Generators)** - the 0x05 chunks that place
   things in a zone, which is how torches, sprites and now ambient sound all
   find out where they go.
