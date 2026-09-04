@@ -36,6 +36,10 @@ it went in, and where something is inferred rather than verified, it says so.
 - **[File ids](File-Ids)** - what is computed from a zone number, what comes
   from a race, and what is one shared copy the whole game points at.
 
+- **[Events](Events)** - where cutscenes live: one file per zone, one block
+  per entity, found by the id the server just sent. The bytecode inside is
+  still closed.
+
 - **[Items](Items)** - four files hold every item in the game, and they are the
   same four twice, once per language. A fixed record at the item's own id, every
   byte rotated five bits, and an icon that turns out to be an ordinary Windows
